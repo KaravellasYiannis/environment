@@ -131,6 +131,7 @@ return {
         },
         opts = {
             picker = { provider = "snacks-picker" },
+            theme = { normal = { fg = "fg" } },
         },
     },
     {
@@ -163,7 +164,6 @@ return {
         main = "everforest",
         opts = {
             on_highlights = function(groups, palette)
-                -- Tint changed characters without replacing their syntax colors.
                 groups.DiffText = { bg = require("everforest.colour_utility").blend(palette.blue, 0.20, palette.bg_blue) }
                 groups.TSParameter = { fg = palette.fg, italic = true }
             end,
