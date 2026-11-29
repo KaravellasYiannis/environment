@@ -15,6 +15,7 @@ return {
   {
     "folke/snacks.nvim",
     opts = {
+      scroll = { enabled = false },
       explorer = { enabled = true },
       dashboard = { enabled = false },
       picker = {
@@ -24,11 +25,14 @@ return {
           },
           grep = {
             layout = {
-              preset = "vertical",
-              fullscreen = true,
               reverse = true,
               layout = {
                 box = "vertical",
+                width = 0.9,
+                height = 0.9,
+                border = true,
+                title = "{title} {live} {flags}",
+                title_pos = "center",
                 { win = "preview", title = "{preview}", height = 0.4, border = "bottom" },
                 { win = "list", border = "none" },
                 { win = "input", height = 1, border = "top" },
@@ -36,24 +40,10 @@ return {
             },
           },
         },
-        actions = {
-          delete_to_query_start = function(picker)
-            local input = picker.input.win
-            local col = vim.api.nvim_win_get_cursor(input.win)[2]
-            if col > 0 then
-              vim.api.nvim_buf_set_text(input.buf, 0, 0, 0, col, {})
-              vim.api.nvim_win_set_cursor(input.win, { 1, 0 })
-            end
-          end,
-        },
         win = {
           input = {
             keys = {
-              ["<c-u>"] = {
-                "delete_to_query_start",
-                mode = { "i", "n" },
-                desc = "Delete to start of query",
-              },
+              ["<c-u>"] = false,
             },
           },
         },
@@ -81,6 +71,35 @@ return {
   { "nvim-mini/mini.icons", enabled = false },
   { "nvim-tree/nvim-web-devicons", lazy = true, opts = {} },
   { "akinsho/bufferline.nvim", enabled = false },
+  {
+    "nvim-lualine/lualine.nvim",
+    opts = function(_, opts)
+      local sections = opts.sections
+      -- Use the pinned LazyVim section order and keep any appended breadcrumbs.
+      local profiler, noice_command, noice_mode, debugger, _, diff = unpack(sections.lualine_x)
+      local diagnostics = sections.lualine_c[2]
+      local path = { LazyVim.lualine.pretty_path({ modified_sign = " [+]" }) }
+
+      sections.lualine_a = { {
+        "mode",
+        fmt = function(mode)
+          return mode:sub(1, 1)
+        end,
+      } }
+      sections.lualine_b = { { "branch", icon = "" } }
+      sections.lualine_c = vim.list_extend({ path, diff }, sections.lualine_c, 5)
+      sections.lualine_x = {
+        noice_command,
+        { "fileformat", symbols = { unix = "UNIX", dos = "CRLF", mac = "CR" } },
+        "lsp_status",
+        diagnostics,
+        profiler,
+        noice_mode,
+        debugger,
+      }
+      sections.lualine_z = {}
+    end,
+  },
   { "folke/flash.nvim", enabled = false },
   {
     "folke/noice.nvim",
@@ -137,6 +156,22 @@ return {
       },
     },
   },
+  {
+    "dlyongemallo/diffview-plus.nvim",
+    dependencies = { "rickhowe/diffchar.vim" },
+  },
+  {
+    "neanias/everforest-nvim",
+    main = "everforest",
+    lazy = true,
+    opts = {
+      on_highlights = function(groups, palette)
+        -- Tint changed characters without replacing their syntax colors.
+        groups.DiffText = { bg = require("everforest.colour_utility").blend(palette.blue, 0.20, palette.bg_blue) }
+        groups.TSParameter = { fg = palette.fg, italic = true }
+      end,
+    },
+  },
   { "nvim-mini/mini.pairs", enabled = false },
   { "folke/todo-comments.nvim", enabled = false },
   {
@@ -157,43 +192,31 @@ return {
   },
   { "ej-shafran/compile-mode.nvim" },
   {
-    'dmtrKovalenko/fff',
+    "dmtrKovalenko/fff",
     build = function()
       -- downloads a prebuilt binary or falls back to cargo build
       require("fff.download").download_or_build_binary()
     end,
     keys = {
-      { "<leader><leader>", function() require('fff').find_files() end, desc = 'FFFind files' },
-      { "<leader>fz", function() require('fff').live_grep() end, desc = 'LiFFFe grep' },
+      { "<leader><leader>", function() require("fff").find_files() end, desc = "FFFind files" },
+      { "<leader>fz", function() require("fff").live_grep() end, desc = "LiFFFe grep" },
     },
     opts = {
-      prompt = vim.fn.fnamemodify(vim.fn.getcwd(), ':~') .. package.config:sub(1, 1),
-      layout = { width = 1, height = 1, prompt_position = 'top', show_path_first = true },
-      file_picker = { fuzzy_query_highlighting = false },
+      prompt = vim.fn.fnamemodify(vim.fn.getcwd(), ":~") .. package.config:sub(1, 1),
+      layout = { width = 0.9, height = 0.9, prompt_position = "top", show_path_first = true },
+      file_picker = { fuzzy_query_highlighting = true },
+      hl = { matched = "SnacksPickerMatch", directory_path = "" },
       keymaps = {
-        clear_query = '<C-u>',
-        preview_scroll_up = '<C-b>',
-        cycle_previous_query = '<C-p>',
-        cycle_forward_query = '<C-n>',
-      },
-      mappings = {
-        n = {
-          ['<C-u>'] = function() require('fff.picker_ui.picker_ui').clear_query() end,
-        },
+        preview_scroll_up = "<C-b>",
+        cycle_previous_query = "<C-p>",
+        cycle_forward_query = "<C-n>",
       },
     },
   },
   {
-    "dlyongemallo/diffview-plus.nvim",
-    version = "*",
-    dependencies = {"rickhowe/diffchar.vim"},
-    -- optional: lazy-load on command
-    -- cmd = {
-    --     "DiffviewOpen",
-    --     "DiffviewToggle",
-    --     "DiffviewFileHistory",
-    --     "DiffviewDiffFiles",
-    --     "DiffviewLog",
-    -- },
+    "karavellasyiannis/go-live-markdown.nvim",
+    -- The pinned release ships a Linux host binary.
+    enabled = vim.fn.has("linux") == 1,
+    cmd = "GoLiveMarkdownStart",
   },
 }
