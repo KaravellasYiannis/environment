@@ -9,7 +9,7 @@
 
 local function bold_references()
   for _, group in ipairs({ "LspReferenceText", "LspReferenceRead", "LspReferenceWrite" }) do
-    vim.api.nvim_set_hl(0, group, { bold = true })
+    vim.api.nvim_set_hl(0, group, { bold = true, underline = true })
   end
 end
 
