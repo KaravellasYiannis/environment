@@ -1,26 +1,20 @@
-# Dotfiles
+# Neovim on Windows
 
-## Omarchy configs
+This branch tracks a LazyVim configuration for Windows Neovim and Neovide.
 
-Run `./setup.sh` to import your current Bash, tmux, Neovim, Ghostty, and Hyprland keybinding configurations
-into `home/` and symlink their original locations back to this repository.
-Existing files on both sides are backed up under `~/.local/state/dotfiles-backup.*`.
-Already-linked entries are skipped on subsequent runs.
+## Link the configuration
 
-Neovim's `lua/plugins/theme.lua` is intentionally untracked. `setup.sh` links it
-to the active Omarchy theme so theme changes keep working without Git diffs.
+Use Neovim 0.12 or newer. Run this from the repository root in PowerShell:
 
-Add paths relative to your home directory to the `FILES` array in `setup.sh`
-to track more files or directories. This imports your live configuration; it
-does not deploy the repository's existing configuration onto another machine.
-Use this instead of the full Stow installer below for the Omarchy-only setup.
-
-## Install
-
-```bash
-cd ~/devel/environment/packages
-./install
-
-cd ~/devel/environment
-./install
+```powershell
+.\install.ps1
 ```
+
+The installer links `%LOCALAPPDATA%\nvim` to `home/.config/nvim` and links each
+[shared agent skill](home/.agents/skills) into `$HOME\.agents\skills`. It skips
+correct links and stops if a destination already contains another file, directory,
+or link. Back up or move any conflicting path before rerunning the installer.
+
+Open Neovim to let Lazy install the plugins. See the
+[workspace guide](home/.config/nvim/README.md#workspaces) for Windows and WSL
+project roots, the picker shortcuts, and Neovide requirements.
