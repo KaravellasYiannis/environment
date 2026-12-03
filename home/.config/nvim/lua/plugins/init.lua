@@ -164,6 +164,7 @@ return {
         main = "everforest",
         opts = {
             on_highlights = function(groups, palette)
+                groups.Whitespace = { fg = palette.bg0 }
                 groups.DiffText = { bg = require("everforest.colour_utility").blend(palette.blue, 0.20, palette.bg_blue) }
                 groups.TSParameter = { fg = palette.fg, italic = true }
                 groups.MiniHipatternsFixme = { fg = palette.red, bold = true, underline = true }
@@ -225,5 +226,5 @@ return {
             },
         },
     },
-    { "karavellasyiannis/go-live-markdown.nvim" },
+    { dir = "~/devel/go-live-markdown.nvim" },
 }
