@@ -131,6 +131,7 @@ return {
         },
         opts = {
             picker = { provider = "snacks-picker" },
+            theme = { normal = { fg = "fg" } },
         },
     },
     {
@@ -163,9 +164,11 @@ return {
         main = "everforest",
         opts = {
             on_highlights = function(groups, palette)
-                -- Tint changed characters without replacing their syntax colors.
+                groups.Whitespace = { fg = palette.bg0 }
                 groups.DiffText = { bg = require("everforest.colour_utility").blend(palette.blue, 0.20, palette.bg_blue) }
                 groups.TSParameter = { fg = palette.fg, italic = true }
+                groups.MiniHipatternsFixme = { fg = palette.red, bold = true, underline = true }
+                groups.MiniHipatternsNote = { fg = palette.blue, bold = true, underline = true }
             end,
         },
     },
@@ -223,5 +226,12 @@ return {
             },
         },
     },
-    { "karavellasyiannis/go-live-markdown.nvim" },
+    {
+        dir = "~/devel/go-live-markdown.nvim",
+        init = function()
+            -- The plugin checkout ships an x86-64 host; use the local ARM build.
+            vim.g.go_live_markdown_host_prog = vim.g.go_live_markdown_host_prog
+                or (vim.fn.stdpath("data") .. "/go-live-markdown-nvim")
+        end,
+    },
 }
