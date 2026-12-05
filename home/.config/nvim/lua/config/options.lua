@@ -9,10 +9,10 @@ vim.opt.tabstop = 4
 vim.opt.shiftwidth = 4
 vim.opt.softtabstop = 4
 
-vim.opt.listchars = "tab:> ,trail:·,space:·"
+vim.opt.listchars = "tab:» ,trail:·,space:·"
 
 vim.opt.conceallevel = 0
-vim.opt.cmdheight = 0
+-- vim.opt.cmdheight = 0
 
 -- Toggle editor chrome.
 vim.g.focus_mode = false

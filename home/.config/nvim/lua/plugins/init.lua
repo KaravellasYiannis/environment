@@ -228,4 +228,6 @@ return {
 		},
 	},
 	{ dir = "~/devel/go-live-markdown.nvim" },
+	{ dir = "/home/karavellas/repos/catman.nvim" },
+	{ dir = "/home/karavellas/devel/everman.nvim" },
 }
