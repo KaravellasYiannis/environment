@@ -25,8 +25,9 @@ local function refresh()
 
 	local leading = current:match("^[ \t]*")
 	local shiftwidth = vim.fn.shiftwidth()
-	local highlight = colors[width % #colors + 1]
-	local col = width - (width  - 1) % shiftwidth
+	local level = math.floor((width - 1) / shiftwidth)
+	local highlight = colors[level % #colors + 1]
+	local col = level * shiftwidth + 1
 	if leading:sub(-1) == "\t" then
 		col = vim.fn.virtcol({ row, #leading }, true)[1]
 	end
