@@ -231,37 +231,31 @@ return {
 	{ dir = "~/devel/go-live-markdown.nvim" },
 	{ dir = "/home/karavellas/repos/catman.nvim" },
 	{ dir = "/home/karavellas/devel/everman.nvim" },
-	-- {
-	-- 	dir = "/home/karavellas/devel/indent-blankline.nvim",
-	-- 	main = "ibl",
-	-- 	opts = function()
-	-- 		local hooks = require("ibl.hooks")
-	-- 		hooks.register(hooks.type.HIGHLIGHT_SETUP, function()
-	-- 			vim.api.nvim_set_hl(0, "IblIndent", { link = "Whitespace" })
-	-- 		end)
-	-- 		hooks.register(hooks.type.ACTIVE, function()
-	-- 			return vim.g.snacks_indent ~= false
-	-- 		end)
-	-- 		-- Don't draw inherited tab markers on empty lines.
-	-- 		hooks.register(hooks.type.SKIP_LINE, function(_, _, _, line)
-	-- 			return line == ""
-	-- 		end)
-	--
-	-- 		return {
-	-- 			indent = { char = "│" },
-	-- 			scope = {
-	-- 				highlight = {
-	-- 					"DiagnosticError",
-	-- 					"DiagnosticInfo",
-	-- 					"DiagnosticHint",
-	-- 					"DiagnosticOk",
-	-- 					"DiagnosticWarn",
-	-- 				},
-	-- 				show_start = false,
-	-- 				show_end = false,
-	-- 				fallback = true,
-	-- 			},
-	-- 		}
-	-- 	end,
-	-- },
+	{
+		dir = "/home/karavellas/devel/indent-blankline.nvim",
+		main = "ibl",
+		opts = function()
+			local hooks = require("ibl.hooks")
+			-- Don't draw inherited tab markers on empty lines.
+			hooks.register(hooks.type.SKIP_LINE, function(_, bufnr, _, line)
+				return line == "" and not vim.bo[bufnr].expandtab
+			end)
+
+			return {
+				indent = { char = "│" },
+				scope = {
+					highlight = {
+						"DiagnosticError",
+						"DiagnosticInfo",
+						"DiagnosticHint",
+						"DiagnosticOk",
+						"DiagnosticWarn",
+					},
+					show_start = false,
+					show_end = false,
+					fallback = true,
+				},
+			}
+		end,
+	},
 }
