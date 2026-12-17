@@ -142,7 +142,7 @@ return {
 			{ "<leader>gg", "<cmd>Neogit<cr>", desc = "Open Neogit" },
 		},
 		dependencies = { "esmuellert/codediff.nvim", "folke/snacks.nvim" },
-		opts = { auto_close_console = false, integrations = { codediff = true, snacks = true } },
+		opts = { treesitter_diff_highlight = true, auto_close_console = false, integrations = { codediff = true, snacks = true } },
 	},
 	{
 		"esmuellert/codediff.nvim",
@@ -159,7 +159,7 @@ return {
 	},
 	{ "dlyongemallo/diffview-plus.nvim" },
 
-	{ "dlyongemallo/diffview-plus.nvim" },
+	{ "Mofiqul/dracula.nvim" },
 	{
 		"neanias/everforest-nvim",
 		main = "everforest",
