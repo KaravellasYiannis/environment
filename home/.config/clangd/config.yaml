@@ -1,0 +1,4 @@
+If:
+  PathMatch: '.*\.(C|cc|cpp|cxx|c\+\+|H|hh|hpp|hxx|h\+\+|ipp|tpp|ixx|cppm|ccm|cxxm|c\+\+m)'
+CompileFlags:
+  Add: [-std=c++26]
