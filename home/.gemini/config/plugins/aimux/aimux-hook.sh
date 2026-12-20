@@ -14,6 +14,20 @@ if [[ "$payload" =~ \"conversationId\"[[:space:]]*:[[:space:]]*\"([^\"]+)\" ]]; 
   conversation_id="${BASH_REMATCH[1]}"
 fi
 
+root_conversation_id=""
+if [[ "$payload" =~ \"rootConversationId\"[[:space:]]*:[[:space:]]*\"([^\"]+)\" ]]; then
+  root_conversation_id="${BASH_REMATCH[1]}"
+fi
+
+if [[ -n "$root_conversation_id" && -n "$conversation_id" && "$conversation_id" != "$root_conversation_id" ]]; then
+  if [[ "$action" == "stop" ]]; then
+    printf '{"decision":"allow"}\n'
+  else
+    printf '{}\n'
+  fi
+  exit 0
+fi
+
 run_aimux() {
   if [[ -x "$aimux_bin" ]]; then
     "$aimux_bin" "$@" >/dev/null 2>&1 || true
@@ -24,23 +38,6 @@ run_aimux() {
 
 in_tmux() {
   [[ -n "${TMUX:-}" && "${TMUX_PANE:-}" =~ ^%[0-9]+$ ]]
-}
-
-other_session_active() {
-  [[ -n "$conversation_id" && "$conversation_id" =~ ^[A-Za-z0-9_-]+$ ]] || return 1
-  local raw pad decoded rest
-  raw="$(tmux show-options -p -v -t "$TMUX_PANE" @aimux_sessions 2>/dev/null || true)"
-  [[ -n "$raw" ]] || return 1
-  pad=$(( (4 - ${#raw} % 4) % 4 ))
-  case "$pad" in
-    1) raw="${raw}=" ;;
-    2) raw="${raw}==" ;;
-    3) raw="${raw}===" ;;
-  esac
-  decoded="$(printf '%s' "$raw" | base64 -d 2>/dev/null || true)"
-  [[ -n "$decoded" ]] || return 1
-  rest="$(printf '%s' "$decoded" | sed -E "s/\"${conversation_id}\":\{[^}]*\}//g")"
-  [[ "$rest" == *'"Status":"working"'* || "$rest" == *'"Status":"blocked"'* ]]
 }
 
 set_status() {
@@ -69,7 +66,7 @@ case "$action" in
     printf '{}\n'
     ;;
   stop)
-    if [[ "$payload" == *'"fullyIdle":false'* || "$payload" == *'"fullyIdle": false'* ]] && ! other_session_active; then
+    if [[ "$payload" == *'"fullyIdle":false'* || "$payload" == *'"fullyIdle": false'* ]]; then
       set_status working
     else
       set_status done

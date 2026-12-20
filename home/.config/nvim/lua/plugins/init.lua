@@ -142,7 +142,7 @@ return {
 			{ "<leader>gg", "<cmd>Neogit<cr>", desc = "Open Neogit" },
 		},
 		dependencies = { "esmuellert/codediff.nvim", "folke/snacks.nvim" },
-		opts = { treesitter_diff_highlight = true, auto_close_console = false, integrations = { codediff = true, snacks = true } },
+		opts = { auto_close_console = false, treesitter_diff_highlight = true, integrations = { codediff = true, snacks = true } },
 	},
 	{
 		"esmuellert/codediff.nvim",
