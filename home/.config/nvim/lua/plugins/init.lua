@@ -237,7 +237,7 @@ return {
 		end,
 	},
 	{ dir = "~/devel/catman.nvim" },
-	{ dir = "~/devel/everman.nvim" },
+	{ dir = "~/devel/everman.nvim/" },
 	{
 		dir = "~/devel/indent-blankline.nvim",
 		main = "ibl",
